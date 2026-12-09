@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registration page</title>
+  </head>
+  <body>
+    <h2 style="text-align: center; color: rgb(48, 90, 76)">
+      This is a Registration page
+    </h2>
+    <fieldset>
+      <legend>Application form</legend>
+      <form>
+        <table cellpadding="14">
+          <tr>
+            <td>Name</td>
+            <td>:</td>
+            <td>
+              <input
+                type="text"
+                name="name"
+                placeholder="enter your name"
+                required
+              />
+            </td>
+          </tr>
+          <tr>
+            <td>Email</td>
+            <td>:</td>
+            <td>
+              <input
+                type="email"
+                name="email"
+                placeholder="enter your email"
+                required
+              />
+            </td>
+          </tr>
+          <tr>
+            <td>Password</td>
+            <td>:</td>
+            <td>
+              <input
+                type="password"
+                name="pwd"
+                placeholder="enter your password"
+                required
+              />
+            </td>
+          </tr>
+          <tr>
+            <td>Gender</td>
+            <td>:</td>
+            <td>
+              <input type="radio" name="gender" /> <small>Male</small>
+              <input type="radio" name="gender" /> <small>Female</small>
+              <input type="radio" name="gender" /> <small>Others</small>
+            </td>
+          </tr>
+          <tr>
+            <td>Department</td>
+            <td>:</td>
+            <td>
+              <select>
+                <option>Select</option>
+                <option>CSE</option>
+                <option>EEE</option>
+                <option>CE</option>
+                <option>ME</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td colspan="3">
+              <input type="checkbox" required /> I have read the terms and
+              policy
+            </td>
+          </tr>
+          <tr>
+            <td colspan="3">
+              <p>Already have an account? <a href="login.html">Login</a></p>
+            </td>
+          </tr>
+          <tr>
+            <td></td>
+            <td></td>
+            <td colspan="3" align="right">
+              <button type="submit">
+                <a href="profile.html">Submit</a>
+              </button>
+            </td>
+          </tr>
+        </table>
+      </form>
+    </fieldset>
+  </body>
+</html>

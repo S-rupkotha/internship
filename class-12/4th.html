@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <label>Enter GPA</label><input type="text" id="gpa"></br>
+
+    <button onclick="resultfun()">Letter Grade</button>
+    <script>
+        function resultfun(){
+            let gpa=parsuInt(document.getElementById("gpa").value)
+            switch(gpa){
+                case 5.00:
+                    window.alert("A+")
+                    break
+                case 4.00:
+                    window.alert("A") 
+                    break
+                case 3.50:
+                    window.alert("A-")
+                    break
+                case 3.00:
+                    window.alert("B")
+                    break
+                case 2.00:
+                    window.alert("C") 
+                    break
+                case 1.00:
+                    window.alert("D")
+                    break
+            }
+        }
+    </script>
+
+</body>
+</html>

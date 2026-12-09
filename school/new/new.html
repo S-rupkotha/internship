@@ -1,0 +1,283 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Result Management System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            width: 500px;
+            max-width: 90%;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            background: #1565c0;
+            padding: 18px;
+            border-radius: 8px;
+            font-size: 24px;
+        }
+
+        h2 {
+            color: #1565c0;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            border-color: #1565c0;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: #1565c0;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0d47a1;
+        }
+
+        #result {
+            display: none;
+            margin-top: 25px;
+            padding: 15px;
+            background: #e3f2fd;
+            border-left: 5px solid #1565c0;
+            border-radius: 6px;
+        }
+
+        #result p {
+            font-size: 16px;
+            color: #333;
+        }
+
+        .pass {
+            color: green;
+        }
+
+        .fail {
+            color: red;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: gray;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Student Result Management System</h1>
+
+    <h2>Student Information</h2>
+
+    <label>Student Name:</label>
+    <input type="text" id="studentName"
+           placeholder="Enter Student Name">
+
+    <h2>Enter Subject Marks</h2>
+
+    <label>Bangla:</label>
+    <input type="number" id="bangla"
+           placeholder="Enter Bangla Marks" min="0" max="100">
+
+    <label>English:</label>
+    <input type="number" id="english"
+           placeholder="Enter English Marks" min="0" max="100">
+
+    <label>Mathematics:</label>
+    <input type="number" id="mathematics"
+           placeholder="Enter Mathematics Marks" min="0" max="100">
+
+    <label>Science:</label>
+    <input type="number" id="science"
+           placeholder="Enter Science Marks" min="0" max="100">
+
+    <label>ICT:</label>
+    <input type="number" id="ict"
+           placeholder="Enter ICT Marks" min="0" max="100">
+
+    <button type="button" onclick="calculateResult()">
+        Calculate Result
+    </button>
+
+    <div id="result"></div>
+
+    <div class="footer">
+        Student Result Management System
+    </div>
+
+</div>
+
+<script>
+
+function calculateResult() {
+
+    
+    let studentName = document.getElementById("studentName").value;
+
+    
+    let bangla = document.getElementById("bangla").value;
+    let english = document.getElementById("english").value;
+    let mathematics = document.getElementById("mathematics").value;
+    let science = document.getElementById("science").value;
+    let ict = document.getElementById("ict").value;
+
+    
+    if (studentName.trim() === "") {
+        alert("Please enter Student Name!");
+        return;
+    }
+
+    let marks = [bangla, english, mathematics, science, ict];
+
+    for (let mark of marks) {
+
+        if (mark === "") {
+            alert("Please enter all subject marks!");
+            return;
+        }
+
+        if (Number(mark) < 0 || Number(mark) > 100) {
+            alert("Marks must be between 0 and 100!");
+            return;
+        }
+    }
+
+    
+    bangla = Number(bangla);
+    english = Number(english);
+    mathematics = Number(mathematics);
+    science = Number(science);
+    ict = Number(ict);
+
+    
+    let total = bangla + english + mathematics + science + ict;
+
+    
+    let average = total / 5;
+
+    let grade;
+    let result;
+
+    
+    if (
+        bangla < 33 ||
+        english < 33 ||
+        mathematics < 33 ||
+        science < 33 ||
+        ict < 33
+    ) {
+        result = "FAIL";
+        grade = "F";
+    }
+
+    else {
+
+        result = "PASS";
+
+        
+        if (average >= 80) {
+            grade = "A+";
+        }
+
+        else if (average >= 70) {
+            grade = "A";
+        }
+
+        else if (average >= 60) {
+            grade = "A-";
+        }
+
+        else if (average >= 50) {
+            grade = "B";
+        }
+
+        else if (average >= 40) {
+            grade = "C";
+        }
+
+        else {
+            grade = "D";
+        }
+    }
+
+    
+    let resultBox = document.getElementById("result");
+
+    resultBox.style.display = "block";
+
+    resultBox.innerHTML = `
+        <h2>Student Result</h2>
+
+        <p><strong>Student Name:</strong> ${studentName}</p>
+
+        <hr>
+
+        <p><strong>Bangla:</strong> ${bangla}</p>
+        <p><strong>English:</strong> ${english}</p>
+        <p><strong>Mathematics:</strong> ${mathematics}</p>
+        <p><strong>Science:</strong> ${science}</p>
+        <p><strong>ICT:</strong> ${ict}</p>
+
+        <hr>
+
+        <p><strong>Total Marks:</strong> ${total}</p>
+
+        <p><strong>Average Marks:</strong> ${average.toFixed(2)}</p>
+
+        <p><strong>Grade:</strong> ${grade}</p>
+
+        <h3 class="${result === 'PASS' ? 'pass' : 'fail'}">
+            Final Result: ${result}
+        </h3>
+    `;
+
+}
+
+</script>
+
+</body>
+</html>

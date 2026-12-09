@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        form {
+            background: white;
+            padding: 25px;
+            width: 320px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .error {
+            color: red;
+            font-size: 13px;
+        }
+
+        #success {
+            color: green;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<form id="myForm">
+    <h2>Registration Form</h2>
+
+    <label for="name">Full Name</label>
+    <input type="text" id="name" placeholder="Enter your name">
+    <div class="error" id="nameError"></div>
+
+    <label for="email">Email</label>
+    <input type="text" id="email" placeholder="Enter your email">
+    <div class="error" id="emailError"></div>
+
+    <label for="password">Password</label>
+    <input type="password" id="password" placeholder="Minimum 8 characters">
+    <div class="error" id="passwordError"></div>
+
+    <label for="confirmPassword">Confirm Password</label>
+    <input type="password" id="confirmPassword"
+           placeholder="Re-enter password">
+    <div class="error" id="confirmError"></div>
+
+    <br>
+    <button type="submit">Register</button>
+
+    <p id="success"></p>
+</form>
+
+<script>
+    const form = document.getElementById("myForm");
+
+    form.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        // Get input values
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+        const confirmPassword =
+            document.getElementById("confirmPassword").value;
+
+        // Clear previous messages
+        document.querySelectorAll(".error").forEach(function(error) {
+            error.textContent = "";
+        });
+
+        document.getElementById("success").textContent = "";
+
+        let valid = true;
+
+        // Name validation
+        if (name === "") {
+            document.getElementById("nameError").textContent =
+                "Name is required";
+            valid = false;
+        }
+
+        // Email validation
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (email === "") {
+            document.getElementById("emailError").textContent =
+                "Email is required";
+            valid = false;
+        } else if (!emailPattern.test(email)) {
+            document.getElementById("emailError").textContent =
+                "Enter a valid email address";
+            valid = false;
+        }
+
+        // Password validation
+        if (password.length < 8) {
+            document.getElementById("passwordError").textContent =
+                "Password must be at least 8 characters";
+            valid = false;
+        }
+
+        // Confirm password validation
+        if (confirmPassword === "") {
+            document.getElementById("confirmError").textContent =
+                "Please confirm your password";
+            valid = false;
+        } else if (password !== confirmPassword) {
+            document.getElementById("confirmError").textContent =
+                "Passwords do not match";
+            valid = false;
+        }
+
+        // Final result
+        if (valid) {
+            document.getElementById("success").textContent =
+                "Registration successful!";
+            form.reset();
+        }
+    });
+</script>
+
+</body>
+</html>

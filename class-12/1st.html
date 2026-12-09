@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <label>Enter number1</label>
+    <input type="text"name="number1" id="number1">
+    <label>Enter number2</label>
+    <input type=" text" name="number2" id="number2">
+    <button onclick="actionfun()">submit</button>
+    <script>
+        //window.alert(Nothing)
+        function actionfun(){
+            let n1=document.getElementById("number1").value
+            let n2=document.getElementById("number2").value
+            
+            let s=parseInt(n1)+parseInt(n2)
+            window.alert(s)
+        }
+    </script>
+</body>
+</html>

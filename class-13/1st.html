@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .namec{
+            height: 200px;
+            width: 200px;
+            padding:5px;
+            border-radius: 20% ;
+            border: 3px solid black;
+            margin:5px;
+            display: flex;
+            justify-content:center;
+        }
+        #container{
+            display: flex;
+            flex-direction: row;
+        }
+    </style>
+    
+</head>
+<body>
+    <div id="container">
+
+    </div>
+    <script>
+        let container=document.getElementById("container")
+        let Name=["hasan","mizan","talha","nayeem"]
+
+        for (x=0;x<name.length;x++){
+            let d=document.createElement("div")
+            d.className="namec"
+
+            let head=document.createElement("span")
+            head.textContent=name[x]
+
+            d.appendChild(head)
+            container.appendChild(d)
+        }
+    </script>
+</body>
+
+</html>

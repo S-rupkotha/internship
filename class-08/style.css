@@ -1,0 +1,52 @@
+.container{
+    width:1140px;
+    margin: auto;
+}
+.row{
+    border: 1px solid black;
+    padding: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between
+
+}
+.col{
+    border: 1px solid red;
+    width: 20%;
+    height: 100px;
+    margin: 5px;
+}
+.fcontainer{
+    width: 1140px;
+    margin:auto;
+
+}
+.frow{
+    display:flex;
+    flex-wrap:wrap;
+}
+.fcol{
+    display: flex;
+    width:50%;
+    padding-left:15px;
+    padding-right:15px;
+
+}
+.ffrow{
+    display: flex;
+    flex-wrap:wrap;
+    width: 45%;
+}
+.fimage{
+    width:35%;
+    padding-left:10px;
+    padding-right:10px;
+}
+.fcontent{
+width: 65%;
+padding-left: 10px;
+padding-right: 10px;
+}
+.fimage img{
+    width:100%;
+}
